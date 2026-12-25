@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ranjith Natarajan | Python Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Ranjith Natarajan, a BCA graduate and Python Full Stack Developer from Tamil Nadu, India." />
+
+  <!-- Browser tab icon (drawn inline, so no extra file is needed) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f8cff'/%3E%3Cstop offset='.55' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3ERN%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Floating particles (drawn by js/script.js) -->
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <!-- Soft glowing background shapes -->
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-3" aria-hidden="true"></div>
+
+  <!-- Custom mouse cursor (desktop only) -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ============ 1. NAVIGATION ============ -->
+  <header class="navbar" id="navbar">
+    <nav class="nav-inner container" aria-label="Main navigation">
+      <a href="#home" class="logo" aria-label="Ranjith Natarajan, home">
+        <span class="logo-mark">NR</span>
+        <span class="logo-text">Ranjith<span class="accent">  N</span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Switch between dark and light mode">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-small nav-cta">Let's Talk</a>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ 2. HERO ============ -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow reveal"><span class="pulse"></span> Open to fresher opportunities</p>
+          <h1 class="reveal">
+            Hi, I'm <span class="gradient-text">Ranjith</span>
+          </h1>
+          <p class="typing-line reveal">
+            <span class="mono">&gt;</span>
+            <span id="typing"></span><span class="caret">|</span>
+          </p>
+          <p class="hero-intro reveal">
+            A BCA graduate and Python Full Stack Developer from Chennai ,Tamil Nadu, India.
+            I build clean, responsive web applications from the database to the browser,
+            and I enjoy turning ideas into working software.
+          </p>
+
+          <div class="hero-buttons reveal">
+            <a href="#contact" class="btn btn-primary">
+              <i class="fa-solid fa-paper-plane"></i> Contact Me
+            </a>
+            <!-- Shown only when CONFIG.resume is set in js/script.js -->
+            <a class="btn btn-ghost" data-link="resume" download>
+              <i class="fa-solid fa-download"></i> Download Resume
+            </a>
+          </div>
+
+          <div class="hero-socials reveal">
+            <!-- Shown only when the links are set in js/script.js -->
+            <a class="social-btn" data-link="github" target="_blank" rel="noopener">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <a class="social-btn" data-link="linkedin" target="_blank" rel="noopener">
+              <i class="fa-brands fa-linkedin"></i> LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <!-- Profile photo inside a glowing circular frame -->
+        <div class="hero-photo reveal">
+          <div class="photo-ring">
+            <div class="photo-inner">
+              <!-- Put your photo at assets/profile.jpg. Until then, your initials are shown. -->
+              <img src="assets/profile.png" alt="Ranjith Natarajan" id="profilePhoto" />
+              <span class="photo-fallback" id="photoFallback">RN</span>
+            </div>
+          </div>
+          <!-- <div class="float-chip chip-1"><i class="fa-brands fa-python"></i> Developer</div>
+          <div class="float-chip chip-2"><i class="fa-solid fa-layer-group"></i>  Python Full Stack</div>
+          <div class="float-chip chip-3"><i class="fa-solid fa-location-dot"></i> Chennai</div> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-tag mono">About</p>
+          <h2>About <span class="gradient-text">Me</span></h2>
+          <p class="section-sub">
+            I am a fresher who loves learning how things work, and building them properly.
+          </p>
+        </header>
+
+        <div class="about-grid">
+          <article class="card glass tilt reveal">
+            <div class="card-icon"><i class="fa-solid fa-user-astronaut"></i></div>
+            <h3>Who I Am</h3>
+            <p>
+              I'm Ranjith Natarajan, a Python Full Stack Developer based in Tamil Nadu, India.
+              I work across the front end and the back end to build complete web applications.
+            </p>
+          </article>
+
+          <article class="card glass tilt reveal">
+            <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h3>Education</h3>
+            <p>
+              I completed my Bachelor of Computer Applications (BCA) and followed it with
+              a Python Full Stack Development course to gain hands-on, practical skills.
+            </p>
+          </article>
+
+          <article class="card glass tilt reveal">
+            <div class="card-icon"><i class="fa-solid fa-bullseye"></i></div>
+            <h3>Career Objective</h3>
+            <p>
+              To begin my career as a developer in a team where I can contribute from day one,
+              keep learning from experienced engineers, and grow into a dependable full stack developer.
+            </p>
+          </article>
+
+          <article class="card glass tilt reveal">
+            <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+            <h3>Interests</h3>
+            <p>
+              Backend development with Python and Django, database design, responsive
+              user interfaces, and writing clean code that other people can read.
+            </p>
+          </article>
+        </div>
+
+        <div class="stats reveal">
+          <div class="stat glass"><strong>BCA</strong><span>Graduate</span></div>
+          <div class="stat glass"><strong>8</strong><span>Technologies</span></div>
+          <div class="stat glass"><strong>Fresher</strong><span>Ready to start</span></div>
+          <div class="stat glass"><strong>Chennai</strong><span>Tamil Nadu</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. SKILLS ============ -->
+    <section class="section" id="skills">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-tag mono">Skills</p>
+          <h2>My <span class="gradient-text">Tech Stack</span></h2>
+          <p class="section-sub">The tools I use to build web applications end to end.</p>
+        </header>
+
+        <div class="skills-grid">
+          <div class="skill-card glass tilt reveal" style="--c:#4b8bbe">
+            <i class="fa-brands fa-python"></i><h3>Python</h3><span>Backend language</span>
+          </div>
+          <div class="skill-card glass tilt reveal" style="--c:#f0db4f">
+            <i class="fa-brands fa-js"></i><h3>JavaScript</h3><span>Interactivity</span>
+          </div>
+          <div class="skill-card glass tilt reveal" style="--c:#e44d26">
+            <i class="fa-brands fa-html5"></i><h3>HTML5</h3><span>Page structure</span>
+          </div>
+          <div class="skill-card glass tilt reveal" style="--c:#2d8cff">
+            <i class="fa-brands fa-css3-alt"></i><h3>CSS3</h3><span>Styling and layout</span>
+          </div>
+          <div class="skill-card glass tilt reveal" style="--c:#44b78b">
+            <!-- Font Awesome has no Django icon, so a text mark is used -->
+            <span class="text-icon">dj</span><h3>Django</h3><span>Web framework</span>
+          </div>
+          <div class="skill-card glass tilt reveal" style="--c:#00a4c7">
+            <i class="fa-solid fa-database"></i><h3>MySQL</h3><span>Database</span>
+          </div>
+          <div class="skill-card glass tilt reveal" style="--c:#f1502f">
+            <i class="fa-brands fa-git-alt"></i><h3>Git</h3><span>Version control</span>
+          </div>
+          <div class="skill-card glass tilt reveal" style="--c:#b48cff">
+            <i class="fa-brands fa-github"></i><h3>GitHub</h3><span>Code hosting</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. EDUCATION ============ -->
+    <section class="section" id="education">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-tag mono">Education</p>
+          <h2>My <span class="gradient-text">Education</span></h2>
+          <p class="section-sub">The path that brought me into software development.</p>
+        </header>
+
+        <div class="timeline">
+          <!-- Add your college name and years inside the "timeline-meta" lines -->
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="timeline-card glass">
+              <p class="timeline-meta mono">Degree</p>
+              <h3>Bachelor of Computer Applications (BCA)</h3>
+              <p>
+                Built a strong foundation in programming, databases, data structures,
+                web technologies and software engineering.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"><i class="fa-brands fa-python"></i></div>
+            <div class="timeline-card glass">
+              <p class="timeline-meta mono">Professional course</p>
+              <h3>Python Full Stack Development</h3>
+              <p>
+                Practical training in Python, Django, MySQL, HTML5, CSS3, JavaScript,Gen AI
+                Git and GitHub, with a focus on building complete web applications.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-tag mono">Projects</p>
+          <h2>Featured <span class="gradient-text">Projects</span></h2>
+          <p class="section-sub">A few things I have built while learning full stack development.</p>
+        </header>
+
+        <!--
+          HOW TO EDIT A PROJECT
+          - Change the title, description and badges below.
+          - Put your GitHub link in data-github="" and live link in data-demo="".
+            A button stays hidden while its link is empty, so no fake links are shown.
+          - To use a real screenshot, replace the whole <div class="mock ..."> block with:
+            <img src="assets/project-1.jpg" alt="Project name screenshot" />
+        -->
+        <div class="projects-grid">
+
+          <article class="project-card glass tilt reveal" data-github="" data-demo="">
+            <div class="project-shot">
+              <div class="mock mock-dashboard">
+                <div class="mock-bar"><span></span><span></span><span></span></div>
+                <div class="mock-body">
+                  <div class="mock-side"></div>
+                  <div class="mock-main">
+                    <div class="mock-row"><i></i><i></i><i></i></div>
+                    <div class="mock-table"><b></b><b></b><b></b><b></b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>vehicle service management system</h3>
+              <p>
+                A web application used to Booked → Assigned → In progress →
+                 Completed → Paid for a servicing vehicles properly.
+              </p>
+              <ul class="badges">
+                <li>Python</li><li>JavaScript</li><li>Django</li><li>MySQL</li><li>HTML5</li><li>CSS3</li>
+              </ul>
+              <div class="project-links">
+                <a class="btn btn-ghost btn-small" data-project-link="github" target="_blank" rel="noopener">
+                  <i class="fa-brands fa-github"></i> Source Code
+                </a>
+                <a class="btn btn-primary btn-small" data-project-link="demo" target="_blank" rel="noopener">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          
+
+        
+
+          <article class="project-card glass tilt reveal" data-github="" data-demo="">
+            <div class="project-shot">
+              <div class="mock mock-tasks">
+                <div class="mock-bar"><span></span><span></span><span></span></div>
+                <div class="mock-body mock-cols">
+                  <div><b></b><b></b><b></b></div>
+                  <div><b></b><b></b></div>
+                  <div><b></b><b></b><b></b></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>Doctor Appointment Booking</h3>
+              <p>
+               The system allows patients to 
+               register, search for doctors, book appointments, and manage bookings,
+                while administrators can manage doctors, patients, and appointments.
+              </p>
+              <ul class="badges">
+                <li>JavaScript</li><li>Python</li><li>Html5</li><li>CSS3</li><li>Django</li><li>sql lite</li>
+              </ul>
+              <div class="project-links">
+                <a class="btn btn-ghost btn-small" data-project-link="github" target="_blank" rel="noopener">
+                  <i class="fa-brands fa-github"></i> Source Code
+                </a>
+                <a class="btn btn-primary btn-small" data-project-link="demo" target="_blank" rel="noopener">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-tag mono">Contact</p>
+          <h2>Get In <span class="gradient-text">Touch</span></h2>
+          <p class="section-sub">Have an opening or a project in mind? I would love to hear from you.</p>
+        </header>
+
+        <div class="contact-grid">
+          <!-- Contact details. Email, phone, GitHub and LinkedIn appear once set in js/script.js -->
+          <div class="contact-info reveal">
+            <a class="info-item glass" data-link="email">
+              <span class="info-icon"><i class="fa-solid fa-envelope"></i></span>
+              <span><small>Email</small><strong data-text="email"></strong></span>
+            </a>
+            <a class="info-item glass" data-link="phone">
+              <span class="info-icon"><i class="fa-solid fa-phone"></i></span>
+              <span><small>Phone</small><strong data-text="phone"></strong></span>
+            </a>
+            <div class="info-item glass">
+              <span class="info-icon"><i class="fa-solid fa-location-dot"></i></span>
+              <span><small>Location</small><strong>Chennai, Tamil Nadu, India</strong></span>
+            </div>
+            <a class="info-item glass" data-link="github" target="_blank" rel="noopener">
+              <span class="info-icon"><i class="fa-brands fa-github"></i></span>
+              <span><small>GitHub</small><strong data-text="github"></strong></span>
+            </a>
+            <a class="info-item glass" data-link="linkedin" target="_blank" rel="noopener">
+              <span class="info-icon"><i class="fa-brands fa-linkedin"></i></span>
+              <span><small>LinkedIn</small><strong data-text="linkedin"></strong></span>
+            </a>
+          </div>
+
+          <!-- Contact form: opens the visitor's email app with the message filled in -->
+          <form class="contact-form glass reveal" id="contactForm" novalidate>
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Enter your name" maxlength="80" required />
+            </div>
+            <div class="field">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email" placeholder="Enter your email" maxlength="120" required />
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Write your message" maxlength="1000" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary submit-btn">
+              <span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>
+            </button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 8. FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="logo">
+        <span class="logo-mark">RN</span>
+        <span class="logo-text">Ranjith</span>
+      </a>
+      <p class="footer-tag">Python Full Stack Developer</p>
+      <div class="footer-socials">
+        <a class="icon-btn" data-link="github" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a class="icon-btn" data-link="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a class="icon-btn" data-link="email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+      <p class="copyright">&copy; <span id="year"></span> Ranjith</p>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
